@@ -1,0 +1,153 @@
+pyioc: 1
+name: stripline-scope
+description: pTLi stripline trajectory (relay multiplexer ET-7267 + oscilloscope Siglent SDS6054L measurements)
+devgroup: diag
+image: ghcr.io/infn-epics/ptli-striplines
+version: 0.2.0
+entrypoint: stripline_ioc.ioc:run
+protocols:
+- ca
+- pva
+parameters:
+  interfaces:
+    type: string
+    default: 0.0.0.0
+    description: Comma-separated IOC listen addresses
+  log_level:
+    type: enum
+    choices:
+    - DEBUG
+    - INFO
+    - WARNING
+    - ERROR
+    default: INFO
+    aliases:
+    - loglevel
+devices:
+  multiple: true
+  prefix: '{iocprefix}:{name}:'
+  single_prefix: '{iocprefix}:'
+  parameters:
+    simulate:
+      type: bool
+      default: true
+      description: Built-in simulator instead of the multiplexer and the oscilloscope
+    poll_period:
+      type: float
+      default: 0.5
+      min: 0.05
+      max: 3600
+      unit: s
+      description: PV update period
+    control:
+      type: bool
+      default: false
+      description: This device is the acquisition control (Mode, State, Settle, ...); one per IOC
+    settle_time:
+      type: float
+      default: 0.2
+      min: 0
+      max: 60
+      unit: s
+      description: Wait after switching the multiplexer, before reading the oscilloscope (bpm_gui.py uses 1 s)
+    min_amplitude:
+      type: float
+      default: 0.0
+      min: 0
+      description: Every electrode reading must exceed it (oscilloscope unit), otherwise invalid
+    sim_noise:
+      type: float
+      default: 0.02
+      min: 0
+      max: 1
+      description: Relative amplitude noise of the simulator
+    scope:
+      type: map
+      default: {}
+      description: 'Oscilloscope. type siglent: server, port (5025), timeout, reads, read_interval,
+        slots. type text: server, port, timeout, terminator, arm (list), done, done_reply,
+        acquire_timeout, read (with {channel}). Required for live operation.'
+    mux:
+      type: map
+      default: {}
+      description: 'Multiplexer. type modbus (ET-7267): server, port (502), unit, first_coil, channels,
+        break_time, timeout. type text: server, port, timeout, terminator, select (with {position}),
+        reply, readback, readback_reply. Required for live operation.'
+    relays:
+      type: string
+      default: ''
+      description: Stripline - relays of the ET-7267 closed together to select it, e.g. "0,1"
+    position:
+      type: int
+      default: -1
+      min: -1
+      max: 255
+      description: Stripline - input of a generic (text) multiplexer
+    s:
+      type: float
+      default: 0.0
+      unit: m
+      description: Stripline - position along the line
+    zones:
+      type: string
+      default: ''
+      description: Stripline - zones (TM, TT1, TR) for the BPM tools
+    method:
+      type: enum
+      choices:
+      - dos
+      - log
+      default: dos
+      description: 'Stripline - dos: X = kx (A-C)/(A+C), Y = ky (B-D)/(B+D) (bpm_gui.py);
+        log: X = kx log10(A/C), Y = ky log10(B/D) (DAPHNE note CD-14, kx 20.83, ky 20.66 mm)'
+    kx:
+      type: float
+      default: 18.25
+      unit: mm
+      description: Stripline - horizontal factor (bpm_calibrazione.json)
+    ky:
+      type: float
+      default: 18.25
+      unit: mm
+      description: Stripline - vertical factor (bpm_calibrazione.json)
+    x0:
+      type: float
+      default: 0.0
+      unit: mm
+    y0:
+      type: float
+      default: 0.0
+      unit: mm
+    electrodes:
+      type: string
+      default: ADBC
+      description: Stripline - electrode on oscilloscope channels 1..4 (A right, B top, C left, D bottom);
+        ADBC is the wiring of bpm_gui.py
+    gains:
+      type: string
+      default: ''
+      description: Stripline - relative gains of channels 1..4, e.g. "1,1.02,0.98,1"
+    poly_x:
+      type: string
+      default: ''
+      description: Stripline - coefficients of u, u^2, ... replacing kx (u = (A-C)/(A+C) or log10(A/C))
+    poly_y:
+      type: string
+      default: ''
+      description: Stripline - coefficients of u, u^2, ... replacing ky (u = (B-D)/(B+D) or log10(B/D))
+    enabled:
+      type: bool
+      default: true
+      description: Stripline - acquired at start (PV Enable)
+    pvx:
+      type: string
+      default: $(P):$(R):X
+      description: BPM tools (unibpm-opi) - X PV
+    pvy:
+      type: string
+      default: $(P):$(R):Y
+      description: BPM tools (unibpm-opi) - Y PV
+    pvsum:
+      type: string
+      default: $(P):$(R):SUM
+      description: BPM tools (unibpm-opi) - SUM PV

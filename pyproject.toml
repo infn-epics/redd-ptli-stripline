@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ptli-striplines"
+version = "0.2.0"
+description = "pTLi stripline trajectory: ET-7267 relay multiplexer + Siglent oscilloscope, X/Y from the four electrodes"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "epik8s-pyioc @ https://github.com/infn-epics/epik8s-pyioc/archive/refs/tags/v0.3.0.tar.gz",
+  "iocmng>=2.8.1",
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "pyepics>=3.5"]
+
+# registers pyioc.yaml so `pyioc-run` finds this IOC by its devtype
+[project.entry-points."epik8s.pyioc"]
+stripline-scope = "stripline_ioc"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+stripline_ioc = ["pyioc.yaml", "config_control.yaml", "config_stripline.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

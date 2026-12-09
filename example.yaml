@@ -1,0 +1,37 @@
+# pTLi striplines: pyioc-run example.yaml
+# simulate: true -> built-in simulator; false -> the hardware below, as used by bpm_gui.py
+# (Windows PC): ICP DAS ET-7267 (Modbus TCP) + Siglent SDS6054L (SCPI).
+# Do not drive the multiplexer from bpm_gui.py and from this IOC at the same time.
+#
+# Stripline names of the p_Ai model; in bpm_gui.py: BPSTT02, BPSTT01, BPSTR02, BPSTR01.
+# Order along the line; s from the p_Ai model.
+devtype: stripline-scope
+iocname: ptli-striplines
+iocprefix: LINAC:DIAG
+simulate: true
+settle_time: 1.0                  # bpm_gui.py: 1 s after the switch
+poll_period: 0.5
+mux:
+  type: modbus
+  server: 192.168.140.204
+  port: 502
+  unit: 1
+  first_coil: 0
+  channels: 5                     # CH0..CH4 driven, CH5..CH7 never touched
+  break_time: 0.05
+scope:
+  type: siglent
+  server: 192.168.140.69
+  port: 5025
+  timeout: 5
+  reads: 1                        # readings averaged per stripline
+  read_interval: 0.2
+devices:
+- {name: TRJ, control: true}
+# method dos, kx = ky = 18.25 mm, electrodes ADBC are the defaults (bpm_gui.py)
+- {name: BPSTT002, relays: "0,1", s: 42.28, zones: TT1}
+- {name: BPSTT001, relays: "0,2", s: 47.47, zones: TT1}
+- {name: BPSTR002, relays: "3", s: 48.47, zones: TR}
+- {name: BPSTR001, relays: "4", s: 54.07, zones: TR}
+# Not connected to the multiplexer yet (DAPHNE note CD-14 order):
+# BPSTM001 (s 5.69), BPSTM002, BPSTM003, BPSTT004 (29.27), BPSTT003 (35.13)

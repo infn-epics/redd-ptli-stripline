@@ -1,0 +1,82 @@
+# PVs of the control device <iocprefix>:<control name>: (iocmng arguments)
+parameters:
+  mode: continuous
+  interval: 0.2
+arguments:
+  inputs:
+    Mode:
+      type: enum
+      source: driver
+      access: rw
+      choices:
+      - Stop
+      - Continuous
+      - Single
+      value: 0
+    Settle:
+      type: float
+      source: driver
+      access: rw
+      value: 0.2
+      unit: s
+      prec: 2
+    Manual:
+      type: string
+      source: driver
+      access: rw
+      value: 'OFF'
+  outputs:
+    State:
+      type: enum
+      source: driver
+      choices:
+      - Idle
+      - Running
+      - Error
+      value: 0
+    Current:
+      type: string
+      source: driver
+      value: ''
+    Cycles:
+      type: int
+      source: driver
+      value: 0
+    CycleTime:
+      type: float
+      source: driver
+      value: 0
+      unit: s
+      prec: 2
+    LastPoll:
+      type: float
+      source: driver
+      value: 0
+      unit: s
+      prec: 3
+    Striplines:
+      type: int
+      source: driver
+      value: 0
+    Enabled:
+      type: int
+      source: driver
+      value: 0
+    Simulated:
+      type: bool
+      source: driver
+      value: 0
+      znam: Live
+      onam: Simulation
+    MuxConnected:
+      type: bool
+      source: driver
+      value: 0
+      znam: Disconnected
+      onam: Connected
+    ScopeConnected:
+      type: bool
+      source: driver
+      value: 0
+      znam: Disconnected
+      onam: Connected

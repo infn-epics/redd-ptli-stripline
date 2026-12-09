@@ -1,0 +1,91 @@
+# PVs of one stripline <iocprefix>:<stripline name>: (common BPM interface X, Y, SUM)
+parameters:
+  mode: continuous
+  interval: 0.2
+arguments:
+  inputs:
+    Enable:
+      type: bool
+      source: driver
+      access: rw
+      value: 1
+      znam: Skipped
+      onam: Acquired
+  outputs:
+    X:
+      type: float
+      source: driver
+      value: 0
+      unit: mm
+      prec: 3
+    Y:
+      type: float
+      source: driver
+      value: 0
+      unit: mm
+      prec: 3
+    SUM:
+      type: float
+      source: driver
+      value: 0
+      prec: 4
+    A:
+      type: float
+      source: driver
+      value: 0
+      prec: 4
+    B:
+      type: float
+      source: driver
+      value: 0
+      prec: 4
+    C:
+      type: float
+      source: driver
+      value: 0
+      prec: 4
+    D:
+      type: float
+      source: driver
+      value: 0
+      prec: 4
+    Valid:
+      type: bool
+      source: driver
+      value: 0
+      znam: Invalid
+      onam: Valid
+    Reason:
+      type: string
+      source: driver
+      value: ''
+    Time:
+      type: float
+      source: driver
+      value: 0
+      unit: s
+      prec: 3
+    Updates:
+      type: int
+      source: driver
+      value: 0
+    Position:
+      type: int
+      source: driver
+      value: -1
+    Relays:
+      type: string
+      source: driver
+      value: ''
+    S:
+      type: float
+      source: driver
+      value: 0
+      unit: m
+      prec: 3
+    Selected:
+      type: bool
+      source: driver
+      value: 0
+      znam: 'No'
+      onam: Acquiring
