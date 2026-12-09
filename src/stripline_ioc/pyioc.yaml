@@ -88,10 +88,6 @@ devices:
       default: 0.0
       unit: m
       description: Stripline - position along the line
-    zones:
-      type: string
-      default: ''
-      description: Stripline - zones (TM, TT1, TR) for the BPM tools
     method:
       type: enum
       choices:
