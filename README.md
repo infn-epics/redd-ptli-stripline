@@ -162,3 +162,4 @@ ptli-striplines:
 | `src/stripline_ioc/ioc.py` | iocmng / pythonSoftIOC tasks (as gwo-flags) |
 | `src/stripline_ioc/pyioc.yaml` | epik8s-pyioc descriptor (devtype `stripline-scope`) |
 | `src/stripline_ioc/config_*.yaml` | PVs of the control and stripline devices |
+| `opi/make_bob.py` → `opi/ptli-striplines.bob` | Phoebus screen: control, manual mux, one row per stripline, trajectory X/Y vs s (macros `P`, `C`, `S1..S4`) |
