@@ -23,9 +23,11 @@ Claude (Anthropic) from that design.
 - **Tests.** Formulas, acquisition cycle, error handling, the Modbus and SCPI
   drivers are tested against fake ET-7267 and Siglent servers over TCP (`tests/`).
   The fakes follow `bpm_gui.py`; the real instruments have not been used yet.
-- **Not yet run.** The iocmng / pythonSoftIOC glue (`ioc.py`) follows gwo-flags
-  line by line, but has not been run yet: the first run is the CI of this
-  repository (`pyioc check`, `pytest`, `docker build`).
+- **Run in simulation.** `pyioc-run example.yaml` (simulate: true) serves the PVs
+  over CA and PVA and cycles in Continuous with valid X, Y, SUM; the live mode
+  has not met the instruments yet.
+- **PV list.** epik8s-pyioc (0.3.1 on) writes `<config_dir>/pvlist.txt` after
+  `iocInit`, which the channelfinder feeder reads.
 - **One master.** Do not drive the multiplexer from `bpm_gui.py` and from the
   IOC at the same time: each opens and closes the relays of the other.
 

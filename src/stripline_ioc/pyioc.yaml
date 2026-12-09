@@ -3,7 +3,7 @@ name: stripline-scope
 description: pTLi stripline trajectory (relay multiplexer ET-7267 + oscilloscope Siglent SDS6054L measurements)
 devgroup: diag
 image: ghcr.io/infn-epics/ptli-striplines
-version: 0.2.0
+version: 0.2.1
 entrypoint: stripline_ioc.ioc:run
 protocols:
 - ca

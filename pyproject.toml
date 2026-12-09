@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ptli-striplines"
-version = "0.2.0"
+version = "0.2.1"
 description = "pTLi stripline trajectory: ET-7267 relay multiplexer + Siglent oscilloscope, X/Y from the four electrodes"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-  "epik8s-pyioc @ https://github.com/infn-epics/epik8s-pyioc/archive/refs/tags/v0.3.0.tar.gz",
+  "epik8s-pyioc @ https://github.com/infn-epics/epik8s-pyioc/archive/refs/tags/v0.3.1.tar.gz",
   "iocmng>=2.8.1",
   "numpy>=1.24",
 ]

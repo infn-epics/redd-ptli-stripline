@@ -39,9 +39,9 @@ class DeviceIOC(TaskBase):
 
     def __init__(self, *args, device, driver, role, **kwargs):
         self.device = device
-        self.driver = driver
         self.role = role
-        super().__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)   # sets self.driver = None
+        self._own_driver = driver           # iocmng sets self.driver from create_driver()
 
     def initialize(self) -> None:
         pass
@@ -52,7 +52,7 @@ class DeviceIOC(TaskBase):
         timestamp = float(self.link_values.get(key, 0) or 0)
         self.pvs["DataAge"].set(max(0.0, time.time()-timestamp) if timestamp else -1.0)
         if self.role == "control":
-            message = self.driver.seq.last_error
+            message = self._own_driver.seq.last_error
             if message != getattr(self, "_shown_error", None):
                 self._shown_error = message
                 self.pvs["LastError"].set(message[:MAX_STRING])
@@ -62,7 +62,7 @@ class DeviceIOC(TaskBase):
         pass
 
     def create_driver(self):
-        return self.driver
+        return self._own_driver
 
     def build_pvs(self) -> None:
         from softioc import builder
